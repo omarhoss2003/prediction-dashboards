@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #fff; --ink: #191919; --muted: #666; --line: #e0e0e0;
+  --series: #257de0; --button: #1b64be; --error: #b42324;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c;
+    --line: #383838; --series: #338ced; --error: #ff8a8a; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.75rem; margin: 0 0 14px; }
+h2 { font-size: 1.25rem; margin: 0 0 14px; }
+h3 { font-size: 1rem; margin: 20px 0 0; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin: 20px 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+label { display: grid; gap: 4px; font-size: .875rem; color: var(--muted); min-width: 0; }
+select, input, button { font: inherit; font-size: 1rem; min-height: 42px; border-radius: 6px; }
+select, input { width: 100%; max-width: 100%; padding: 6px 10px; color: var(--ink); background: var(--surface); border: 1px solid #8a8a8a; }
+.controls select { max-width: 260px; }
+button { padding: 6px 22px; border: 0; background: var(--button); color: #fff; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--series); outline-offset: 2px; }
+.note, #size { color: var(--muted); font-size: .875rem; }
+#error { color: var(--error); font-weight: 600; }
+.chart { height: 360px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pair > div { min-width: 0; }
+#metrics { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 22px 0 0; }
+#metrics div { display: flex; flex-direction: column-reverse; }
+#metrics dt { color: var(--muted); font-size: .875rem; }
+#metrics dd { margin: 0; font-size: 1.75rem; font-weight: 600; }
+#inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; align-items: end; }
+#answer { margin-top: 18px; font-size: 1.125rem; }
+#answer ul { margin: 6px 0 0; padding-left: 20px; font-size: 1rem; }
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr; } section { padding: 16px; } }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction dashboards</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="/plotly.js" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Prediction dashboards</h1>
+    <div class="controls">
+      <label>Dataset <select id="dataset"></select></label>
+      <label class="upload">Upload a CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+      <span id="size"></span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </header>
+  <main>
+    <section>
+      <h2>Explore</h2>
+      <div class="controls">
+        <label>Across <select id="x"></select></label>
+        <label>Up <select id="y"></select></label>
+      </div>
+      <div id="explore" class="chart"></div>
+      <p id="sampled" class="note"></p>
+    </section>
+    <section>
+      <h2>Train a model</h2>
+      <form id="train" class="controls">
+        <label>Predict <select id="target"></select></label>
+        <label>Using <select id="model">
+          <option value="forest">Random forest</option>
+          <option value="linear">Linear model</option>
+        </select></label>
+        <button>Train</button>
+      </form>
+      <div id="results" hidden>
+        <dl id="metrics"></dl>
+        <p id="split" class="note"></p>
+        <div class="pair">
+          <div><h3 id="fit-title"></h3><div id="fit" class="chart"></div></div>
+          <div><h3>What the model relies on</h3><div id="importance" class="chart"></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="predict-section" hidden>
+      <h2>Make a prediction</h2>
+      <p class="note">Each box starts at a typical value. Change any of them, then predict.</p>
+      <form id="predict">
+        <div id="inputs"></div>
+        <button>Predict</button>
+      </form>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
